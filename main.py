@@ -44,7 +44,7 @@ def ev(b):
    if r==(0 if p>0 else 7):v+=4
   t+=v if p>0 else-v
  return t
-TT={};N=[0];BUD=12000
+TT={};N=[0];BUD=20000
 class TO(Exception):pass
 def qs(b,s,a,be,nc):
  N[0]+=1
@@ -52,6 +52,7 @@ def qs(b,s,a,be,nc):
  if nc>=40:return 0
  c=caps(b,s)
  if not c:return s*ev(b)
+ c.sort(key=lambda m:(sum(1 for i in range(32)if abs(b[i])==2 and(b[i]>0)!=(s>0)and not m[1][i]),len(m[0])),reverse=True)
  v=-999999
  for _,nb in c:
   x=-qs(nb,-s,-be,-a,0)
