@@ -37,14 +37,14 @@ def ev(b):
  for i,p in enumerate(b):
   if not p:continue
   r,k=divmod(i,4);f=2*k+(r&1)
-  if abs(p)==2:v=290+int((3-abs(f-3.5)-abs(r-3.5))*3)
+  if abs(p)==2:v=300+int((3-abs(f-3.5)-abs(r-3.5))*3)
   else:
    v=100+7*(r if p>0 else 7-r)
    if 2<=f<=5 and 2<=r<=5:v+=5
    if r==(0 if p>0 else 7):v+=4
   t+=v if p>0 else-v
  return t
-TT={};N=[0];BUD=20000
+TT={};N=[0];BUD=12000
 class TO(Exception):pass
 def qs(b,s,a,be,nc):
  N[0]+=1
@@ -52,7 +52,6 @@ def qs(b,s,a,be,nc):
  if nc>=40:return 0
  c=caps(b,s)
  if not c:return s*ev(b)
- c.sort(key=lambda m:(sum(1 for i in range(32)if abs(b[i])==2 and(b[i]>0)!=(s>0)and not m[1][i]),len(m[0])),reverse=True)
  v=-999999
  for _,nb in c:
   x=-qs(nb,-s,-be,-a,0)
